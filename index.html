@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yuvraj Dhamija</title>
+<meta name="description" content="Yuvraj Dhamija. Founder of Ladoo, NASA robotics intern, computer engineering at UCLA.">
+<meta name="theme-color" content="#0a1e5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="console" id="console" data-screen="intro">
+  <div class="frame px">
+    <h1 class="plate px">Yuvraj <span class="ladoo" aria-hidden="true"></span> Tracker</h1>
+    <button class="corner corner-l px" id="homeBtn" aria-label="Back to the start screen"><span class="ladoo" aria-hidden="true"></span></button>
+    <button class="corner corner-r px" id="helpBtn" aria-label="Help">?</button>
+    <nav class="tabs" aria-label="Tracker">
+      <button class="tab px" id="logBtn">Log</button>
+      <button class="tab px" id="mapBtn">Map</button>
+    </nav>
+
+    <main class="screen px">
+      <div id="map"></div>
+
+      <section class="intro" aria-label="Summary">
+        <div class="hang" aria-hidden="true"><i class="thread"></i><span class="ladoo"></span></div>
+        <p class="name">Yuvraj Dhamija</p>
+        <a class="mail" href="mailto:ydhamija@ucla.edu">ydhamija@ucla.edu</a>
+        <ul class="facts">
+          <li><b>Ladoo</b><span>Founder. 7,000+ users, $2K MRR, $0 ad spend, 4M+ organic views</span></li>
+          <li><b>NASA</b><span>Robotics intern. Co-authored a paper on UAVs that hunt desert locust swarms</span></li>
+          <li><b>Acrescope</b><span>Locust-risk ML app. Flagged 93% of real swarms</span></li>
+          <li><b>Cleerly</b><span>Quality engineering intern, medical AI</span></li>
+          <li><b>UCLA</b><span>B.S. Computer Engineering</span></li>
+          <li><b>Now</b><span>Building Ladoo for Gujarati and Malayalam</span></li>
+        </ul>
+        <div class="links">
+          <a class="btn px navy" href="https://ladoo.net/" target="_blank" rel="noopener">ladoo.net</a>
+          <a class="btn px navy" href="https://www.tiktok.com/@ladooapp" target="_blank" rel="noopener">TikTok</a>
+          <a class="btn px navy" href="https://ntrs.nasa.gov/citations/20240011386" target="_blank" rel="noopener">NASA paper</a>
+        </div>
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="btn px start" id="startBtn">Start tracking</button>
+      </section>
+
+      <div class="hud">
+        <div class="legend"><span class="dot active"></span>Active <span class="dot confirmed"></span>Confirmed</div>
+        <aside class="card px navy" id="card" hidden></aside>
+        <aside class="panel px navy" id="panel" hidden></aside>
+      </div>
+      <div class="scan" aria-hidden="true"></div>
+    </main>
+
+    <footer class="bar">
+      <span class="ladoo mascot" aria-hidden="true"></span>
+      <div class="ticker px well"><span id="ticker" aria-hidden="true">Press start</span><span class="sr" id="live" aria-live="polite"></span></div>
+      <button class="btn px" id="prevBtn">&lt; Prev</button>
+      <button class="btn px" id="nextBtn">Start &gt;</button>
+    </footer>
+  </div>
+
+  <div class="foot">
+    <a class="btn px orange" href="mailto:ydhamija@ucla.edu">Email me</a>
+    <small>&copy; 2026 Yuvraj Dhamija</small>
+    <a class="btn px orange" href="https://ladoo.net/" target="_blank" rel="noopener">Try Ladoo</a>
+  </div>
+</div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
