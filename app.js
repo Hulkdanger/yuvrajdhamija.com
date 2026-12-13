@@ -74,7 +74,7 @@ const $ = id => document.getElementById(id);
 const root = $('console'), card = $('card'), panel = $('panel');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tracking = () => root.dataset.screen === 'tracker';
-let map, markers = [], i = -1;
+let map, markers = [], i = -1, moving = false;
 
 // Announces changes to screen readers and keeps the on-map counter current.
 function say(text) {
@@ -97,7 +97,10 @@ function initMap() {
     keyboard: false,
     icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<button class="pin ${s.status}" aria-label="${s.title}"><i></i><span>${s.title}</span></button>` }),
     zIndexOffset: s.status === 'active' ? 500 : 0,
-  }).on('click', () => go(n)).addTo(map));
+  }).on('click', () => go(n))
+    // Hover previews the card without moving the map. Ignored while the map moves, when pins slide under a still cursor.
+    .on('mouseover', () => { if (!moving && (n !== i || card.hidden)) go(n, false); }).addTo(map));
+  map.on('movestart', () => { moving = true; }).on('moveend', () => { moving = false; });
   map.fitBounds(bounds(), { animate: false });
 }
 
@@ -112,7 +115,7 @@ function home() {
   panel.hidden = true;
 }
 
-function go(n) {
+function go(n, fly = true) {
   start();
   i = (n + N) % N;
   const s = SIGHTINGS[i], z = s.zoom || 9, size = map.getSize();
@@ -130,7 +133,7 @@ function go(n) {
   // Keep the pin clear of the card: card sits on the right on desktop, at the bottom on phones.
   const wide = matchMedia('(min-width: 769px)').matches;
   const shift = wide ? L.point((card.offsetWidth + 16) / 2, 0) : L.point(0, size.y * 0.25);
-  map.flyTo(map.unproject(map.project([s.lat, s.lng], z).add(shift), z), z, { duration: reduced ? 0 : 1.4 });
+  if (fly) map.flyTo(map.unproject(map.project([s.lat, s.lng], z).add(shift), z), z, { duration: reduced ? 0 : 1.4 });
   markers.forEach((m, k) => { m.getElement().firstChild.classList.toggle('on', k === i); m.setZIndexOffset(k === i ? 1000 : SIGHTINGS[k].status === 'active' ? 500 : 0); });
   say(`Sighting ${i + 1}/${N} · ${s.title} · ${s.place}`);
 }
@@ -140,7 +143,7 @@ function toggleHelp() {
   panel.innerHTML = `<button class="x" aria-label="Close">x</button><h2>Help</h2>
     <p><span class="dot active"></span>Orange pin: active, still going.</p>
     <p><span class="dot confirmed"></span>Green pin: confirmed, done.</p>
-    <p>Next and Prev (or the arrow keys) move between sightings. You can also click any pin.</p>
+    <p>Next and Prev (or the arrow keys) move between sightings. Hover a pin to see it, click to fly there.</p>
     <p>YD goes back to the start. Esc closes a panel.</p>`;
   panel.hidden = !panel.hidden;
 }
