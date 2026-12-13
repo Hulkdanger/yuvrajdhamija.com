@@ -7,7 +7,7 @@ const SIGHTINGS = [
     lat: 33.66, lng: -118.0, status: 'active', images: [],
     bullets: [
       'The first platform for learning Punjabi in both of its written scripts, Gurmukhi and Shahmukhi.',
-      '10,000+ users and $2,000+ MRR.',
+      'Scaled to 10,000+ users and $2,000+ MRR.',
       '4M+ organic views, 200,000+ likes and 9,000+ followers from TikToks made for the Punjabi diaspora.',
       'Gujarati and Malayalam are in development.',
     ],
