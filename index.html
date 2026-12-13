@@ -8,15 +8,16 @@
 <meta name="theme-color" content="#0a1e5c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%230a1628' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23f89d51' d='M1 1h6v6H1z'/%3E%3Cpath fill='%230a1628' d='M2 2h4v4H2z'/%3E%3Cpath fill='%23f89d51' d='M3 3h2v2H3z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="console" id="console" data-screen="intro">
   <div class="frame px">
-    <h1 class="plate px">Yuvraj <span class="ladoo" aria-hidden="true"></span> Tracker</h1>
-    <button class="corner corner-l px" id="homeBtn" aria-label="Back to the start screen"><span class="ladoo" aria-hidden="true"></span></button>
+    <h1 class="plate px">Yuvraj <i class="gem" aria-hidden="true"></i> Tracker</h1>
+    <button class="corner corner-l px" id="homeBtn" aria-label="Back to the start screen">YD</button>
     <button class="corner corner-r px" id="helpBtn" aria-label="Help">?</button>
     <nav class="tabs" aria-label="Tracker">
       <button class="tab px" id="logBtn">Log</button>
@@ -27,7 +28,6 @@
       <div id="map"></div>
 
       <section class="intro" aria-label="Summary">
-        <div class="hang" aria-hidden="true"><i class="thread"></i><span class="ladoo"></span></div>
         <p class="name">Yuvraj Dhamija</p>
         <a class="mail" href="mailto:ydhamija@ucla.edu">ydhamija@ucla.edu</a>
         <ul class="facts">
@@ -56,7 +56,6 @@
     </main>
 
     <footer class="bar">
-      <span class="ladoo mascot" aria-hidden="true"></span>
       <div class="ticker px well"><span id="ticker" aria-hidden="true">Press start</span><span class="sr" id="live" aria-live="polite"></span></div>
       <button class="btn px" id="prevBtn">&lt; Prev</button>
       <button class="btn px" id="nextBtn">Start &gt;</button>

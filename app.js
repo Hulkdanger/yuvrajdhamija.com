@@ -77,37 +77,6 @@ const SIGHTINGS = [
 const N = SIGHTINGS.length;
 SIGHTINGS.forEach(s => console.assert(s.title && isFinite(s.lat) && isFinite(s.lng) && /^(active|confirmed)$/.test(s.status), 'bad sighting', s));
 
-// ---------- pixel ladoo ----------
-const LADOO = [
-  '....oooooooo....',
-  '..ooabbaaaaaoo..',
-  '.oabbaaaaaadaao.',
-  '.oabaaaaaaaaaao.',
-  'oaaaaaaaaaaaaaao',
-  'oaawwwaaaawwwaao',
-  'oaawkkaaaawkkaao',
-  'oaawkkaaaawkkaao',
-  'oaaaaaaaaaaaaado',
-  'oadaakaaaakaaaao',
-  '.oaaaakkkkaaaao.',
-  '.oadaaaaaaaadao.',
-  '..oodaaaaaadoo..',
-  '....oooooooo....',
-];
-const PAL = { o: '#7a3b00', a: '#f89d51', b: '#ffd9a8', d: '#d9742a', w: '#ffffff', k: '#1a0800' };
-console.assert(LADOO.every(r => r.length === 16), 'ladoo rows must be 16 wide');
-
-function sprite(rows, pal) {
-  const c = document.createElement('canvas');
-  c.width = rows[0].length; c.height = rows.length;
-  const g = c.getContext('2d');
-  rows.forEach((row, y) => [...row].forEach((ch, x) => { if (pal[ch]) { g.fillStyle = pal[ch]; g.fillRect(x, y, 1, 1); } }));
-  return c.toDataURL();
-}
-const ladoo = sprite(LADOO, PAL);
-document.documentElement.style.setProperty('--ladoo', `url(${ladoo})`);
-document.head.insertAdjacentHTML('beforeend', `<link rel="icon" href="${ladoo}">`);
-
 // ---------- state ----------
 const $ = id => document.getElementById(id);
 const root = $('console'), card = $('card'), panel = $('panel');
