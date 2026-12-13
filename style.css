@@ -102,6 +102,8 @@ a { color: inherit; }
 .shots { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .shots > * { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; border: 2px dashed rgba(168, 225, 254, .35); display: grid; place-items: center; font-size: 10px; color: rgba(168, 225, 254, .5); background: repeating-linear-gradient(45deg, #0b1730 0 6px, #0e1c3b 6px 12px); }
 .shots img { border-style: solid; }
+.shots.one { grid-template-columns: 1fr; }
+.shots.one img { aspect-ratio: auto; max-height: 400px; }
 .card ul { margin-top: 12px; padding-left: 18px; display: grid; gap: 8px; list-style: square; }
 .card li { font: 400 15px/1.45 var(--body); text-transform: none; color: var(--white); }
 .card li::marker { color: var(--cyan); }
@@ -129,6 +131,7 @@ a { color: inherit; }
   .card h2 { font-size: 14px; }
   .card li { font-size: 14px; }
   .shots > * { aspect-ratio: 16 / 7; }
+  .shots.one img { max-height: 230px; }
   .panel { left: 6px; top: 56px; width: calc(100% - 12px); }
   .nav { left: 50%; bottom: auto; top: 12px; transform: translateX(-50%); gap: 6px; }
   .legend { display: none; }

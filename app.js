@@ -1,5 +1,6 @@
 // Each sighting is one pin on the map and one card.
-// To add photos: put files in img/ and list them, e.g. images: ['img/ladoo-1.jpg', 'img/ladoo-2.jpg'].
+// images: ['img/a.jpg', 'img/b.jpg'] shows photos, [] shows "image pending" tiles, null shows no image area.
+// focus (optional) is the part of a single photo to keep when it is cropped, e.g. '50% 75%'.
 const SIGHTINGS = [
   {
     title: 'Ladoo', role: 'Founder', dates: 'Jun 2026 to now', place: 'Huntington Beach, CA',
@@ -14,7 +15,7 @@ const SIGHTINGS = [
   },
   {
     title: 'NASA', role: 'Robotics Intern', dates: 'Jul to Sep 2024', place: 'Ames Research Center, CA',
-    lat: 37.409, lng: -122.064, status: 'confirmed', images: [],
+    lat: 37.409, lng: -122.064, status: 'confirmed', images: null,
     bullets: [
       'Co-authored a NASA technical memorandum on UAVs that find and kill desert locust swarms in Sub-Saharan Africa.',
       'Set up aircraft survey routing as a range-constrained Prize-Collecting TSP.',
@@ -36,7 +37,7 @@ const SIGHTINGS = [
   },
   {
     title: 'Cleerly', role: 'Quality Engineering Intern, Medical AI', dates: 'Jun to Aug 2025', place: 'Denver, CO', zoom: 7,
-    lat: 39.7392, lng: -104.9903, status: 'confirmed', images: [],
+    lat: 39.7392, lng: -104.9903, status: 'confirmed', images: null,
     bullets: [
       'Led the compliance transition to QMSR, the new medical technology regulation, and updated company practice with the R&amp;D department.',
       'Assessed supplier and third-party provider risk to make digital interactions with patients more secure.',
@@ -54,7 +55,7 @@ const SIGHTINGS = [
   },
   {
     title: 'YC Startup School', role: 'Selected Attendee', dates: '2026', place: 'San Francisco, CA',
-    lat: 37.7749, lng: -122.4194, status: 'confirmed', images: [],
+    lat: 37.7749, lng: -122.4194, status: 'confirmed', images: ['img/yc-startup-school.jpg'], focus: '50% 75%',
     bullets: ['Hand-selected for the in-person 2026 cohort in San Francisco.'],
     links: [],
   },
@@ -121,7 +122,9 @@ function go(n) {
     <h2>${s.title}</h2>
     <p class="role">${s.role}</p>
     <p class="meta">${s.dates} &middot; ${s.place}</p>
-    <div class="shots">${s.images.length ? s.images.map(src => `<img src="${src}" alt="${s.title}" loading="lazy">`).join('') : '<div>Image pending</div><div>Image pending</div>'}</div>
+    ${!s.images ? '' : `<div class="shots${s.images.length === 1 ? ' one' : ''}">${s.images.length
+      ? s.images.map(src => `<img src="${src}" alt="${s.title}" style="object-position:${s.focus || 'center'}">`).join('')
+      : '<div>Image pending</div><div>Image pending</div>'}</div>`}
     <ul>${s.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
     <div class="links">${s.links.map(([label, url]) => `<a class="btn px orange" href="${url}" target="_blank" rel="noopener">${label}</a>`).join('')}</div>`;
   card.hidden = false; panel.hidden = true; card.scrollTop = 0;
