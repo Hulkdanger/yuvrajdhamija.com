@@ -11,32 +11,26 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%230a1628' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23f89d51' d='M1 1h6v6H1z'/%3E%3Cpath fill='%230a1628' d='M2 2h4v4H2z'/%3E%3Cpath fill='%23f89d51' d='M3 3h2v2H3z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div class="console" id="console" data-screen="intro">
   <div class="frame px">
-    <h1 class="plate px">Yuvraj <i class="gem" aria-hidden="true"></i> Tracker</h1>
     <button class="corner corner-l px" id="homeBtn" aria-label="Back to the start screen">YD</button>
     <button class="corner corner-r px" id="helpBtn" aria-label="Help" title="Help"><svg viewBox="0 0 17 15" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h1v1h-1zM13 0h1v1h-1zM3 1h1v1h-1zM13 1h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM5 3h1v1h-1zM7 3h3v1h-3zM11 3h1v1h-1zM0 4h1v1h-1zM6 4h5v1h-5zM16 4h1v1h-1zM1 5h2v1h-2zM6 5h5v1h-5zM14 5h2v1h-2zM3 6h11v1h-11zM6 7h5v1h-5zM3 8h11v1h-11zM1 9h2v1h-2zM5 9h7v1h-7zM14 9h2v1h-2zM0 10h1v1h-1zM5 10h7v1h-7zM16 10h1v1h-1zM5 11h7v1h-7zM4 12h1v1h-1zM6 12h5v1h-5zM12 12h1v1h-1zM3 13h1v1h-1zM7 13h3v1h-3zM13 13h1v1h-1zM3 14h1v1h-1zM13 14h1v1h-1z"/></svg></button>
-    <nav class="tabs" aria-label="Tracker">
-      <button class="tab px" id="logBtn">Log</button>
-      <button class="tab px" id="mapBtn">Map</button>
-    </nav>
-
     <main class="screen px">
       <div id="map"></div>
 
       <section class="intro" aria-label="Summary">
-        <p class="name">Yuvraj Dhamija</p>
+        <h1 class="name">Yuvraj Dhamija</h1>
         <a class="mail" href="mailto:ydhamija@ucla.edu">ydhamija@ucla.edu</a>
         <ul class="facts">
-          <li><b>Ladoo</b><span>Founder. 7,000+ users, $2K MRR, $0 ad spend, 4M+ views</span></li>
+          <li><b>Ladoo</b><span>Founder. 10,000+ users, $2K+ MRR, $0 ad spend, 4M+ views</span></li>
           <li><b>NASA</b><span>Robotics intern. Co-authored a UAV paper on locust swarms</span></li>
           <li><b>Acrescope</b><span>Locust-risk ML app. Flagged 93% of real swarms</span></li>
           <li><b>Cleerly</b><span>Quality engineering intern, medical AI</span></li>
           <li><b>UCLA</b><span>B.S. Mechanical Engineering</span></li>
-          <li><b>Now</b><span>Building Ladoo for Gujarati and Malayalam</span></li>
+          <li><b>Now</b><span>Building Ladoo, and DUM-E from Iron Man</span></li>
         </ul>
         <div class="links">
           <a class="btn px navy" href="https://ladoo.net/" target="_blank" rel="noopener">ladoo.net</a>
@@ -47,27 +41,22 @@
       </section>
 
       <div class="hud">
-        <div class="legend"><span class="dot active"></span>Active <span class="dot confirmed"></span>Confirmed</div>
+        <nav class="nav" aria-label="Sightings">
+          <button class="btn px" id="prevBtn">&lt; Prev</button>
+          <span id="count"></span>
+          <button class="btn px" id="nextBtn">Next &gt;</button>
+          <span class="legend"><span class="dot active"></span>Active <span class="dot confirmed"></span>Confirmed</span>
+        </nav>
         <aside class="card px navy" id="card" hidden></aside>
         <aside class="panel px navy" id="panel" hidden></aside>
       </div>
       <div class="scan" aria-hidden="true"></div>
+      <span class="sr" id="live" aria-live="polite"></span>
     </main>
-
-    <footer class="bar">
-      <div class="ticker px well"><span id="ticker" aria-hidden="true">8 sightings on the map. Press start.</span><span class="sr" id="live" aria-live="polite"></span></div>
-      <button class="btn px" id="prevBtn">&lt; Prev</button>
-      <button class="btn px" id="nextBtn">Next &gt;</button>
-    </footer>
-  </div>
-
-  <div class="foot">
-    <a class="btn px orange" href="mailto:ydhamija@ucla.edu">Email me</a>
-    <small>&copy; 2026 Yuvraj Dhamija</small>
-    <a class="btn px orange" href="https://ladoo.net/" target="_blank" rel="noopener">Try Ladoo</a>
   </div>
 </div>
+
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

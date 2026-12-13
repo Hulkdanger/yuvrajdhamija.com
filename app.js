@@ -6,7 +6,7 @@ const SIGHTINGS = [
     lat: 33.66, lng: -118.0, status: 'active', images: [],
     bullets: [
       'The first platform for learning Punjabi in both of its written scripts, Gurmukhi and Shahmukhi.',
-      '7,000+ users and $2,000 MRR on $0 of paid acquisition.',
+      '10,000+ users and $2,000+ MRR on $0 of paid acquisition.',
       '4M+ organic views, 200,000+ likes and 9,000+ followers from TikToks made for the Punjabi diaspora.',
       'Gujarati and Malayalam are in development.',
     ],
@@ -82,14 +82,12 @@ const $ = id => document.getElementById(id);
 const root = $('console'), card = $('card'), panel = $('panel');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tracking = () => root.dataset.screen === 'tracker';
-let map, markers = [], i = -1, typing;
+let map, markers = [], i = -1;
 
+// Announces changes to screen readers and keeps the on-map counter current.
 function say(text) {
   $('live').textContent = text;
-  clearInterval(typing);
-  if (reduced) { $('ticker').textContent = text; return; }
-  let k = 0;
-  typing = setInterval(() => { $('ticker').textContent = text.slice(0, ++k); if (k >= text.length) clearInterval(typing); }, 16);
+  $('count').textContent = i < 0 ? `${N} pins` : `${i + 1}/${N}`;
 }
 
 const bounds = () => L.latLngBounds(SIGHTINGS.map(s => [s.lat, s.lng])).pad(0.3);
@@ -114,21 +112,12 @@ function initMap() {
 function start() {
   root.dataset.screen = 'tracker';
   if (map) map.invalidateSize(); else initMap();
-  if (i < 0) say(`${N} sightings located. Press next.`);
+  say(i < 0 ? `${N} sightings on the map. Press next.` : $('live').textContent);
 }
 
 function home() {
   root.dataset.screen = 'intro';
   panel.hidden = true;
-  say(`${N} sightings on the map. Press start.`);
-}
-
-function overview() {
-  start();
-  i = -1; card.hidden = true; panel.hidden = true;
-  markers.forEach(m => m.getElement().firstChild.classList.remove('on'));
-  map.flyToBounds(bounds(), { duration: reduced ? 0 : 1.2 });
-  say(`${N} sightings located. Press next.`);
 }
 
 function go(n) {
@@ -153,18 +142,14 @@ function go(n) {
   say(`Sighting ${i + 1}/${N} · ${s.title} · ${s.place}`);
 }
 
-function openPanel(kind) {
+function toggleHelp() {
   start();
-  if (!panel.hidden && panel.dataset.kind === kind) { panel.hidden = true; return; }
-  panel.dataset.kind = kind;
-  panel.innerHTML = '<button class="x" aria-label="Close">x</button>' + (kind === 'log'
-    ? `<h2>Activity log</h2><ol>${SIGHTINGS.map((s, n) => `<li><button data-go="${n}" class="${n === i ? 'on' : ''}"><span class="dot ${s.status}"></span>${String(n + 1).padStart(2, '0')} ${s.title}</button></li>`).join('')}</ol>`
-    : `<h2>Help</h2>
-       <p><span class="dot active"></span>Orange pin: active, still going.</p>
-       <p><span class="dot confirmed"></span>Green pin: confirmed, done.</p>
-       <p>Next and Prev (or the arrow keys) move between sightings. You can also click any pin.</p>
-       <p>Log lists every sighting. Map zooms back out. Esc closes a panel.</p>`);
-  panel.hidden = false;
+  panel.innerHTML = `<button class="x" aria-label="Close">x</button><h2>Help</h2>
+    <p><span class="dot active"></span>Orange pin: active, still going.</p>
+    <p><span class="dot confirmed"></span>Green pin: confirmed, done.</p>
+    <p>Next and Prev (or the arrow keys) move between sightings. You can also click any pin.</p>
+    <p>YD goes back to the start. Esc closes a panel.</p>`;
+  panel.hidden = !panel.hidden;
 }
 
 // ---------- controls ----------
@@ -172,13 +157,9 @@ $('startBtn').onclick = start;
 $('nextBtn').onclick = () => go(i + 1);
 $('prevBtn').onclick = () => go(i < 0 ? N - 1 : i - 1);
 $('homeBtn').onclick = home;
-$('helpBtn').onclick = () => openPanel('help');
-$('logBtn').onclick = () => openPanel('log');
-$('mapBtn').onclick = overview;
+$('helpBtn').onclick = toggleHelp;
 root.addEventListener('click', e => {
   if (e.target.closest('.x')) e.target.closest('.card, .panel').hidden = true;
-  const jump = e.target.closest('[data-go]');
-  if (jump) go(+jump.dataset.go);
 });
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
