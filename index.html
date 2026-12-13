@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%230a1628' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23f89d51' d='M1 1h6v6H1z'/%3E%3Cpath fill='%230a1628' d='M2 2h4v4H2z'/%3E%3Cpath fill='%23f89d51' d='M3 3h2v2H3z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="console" id="console" data-screen="intro">
@@ -24,19 +24,18 @@
       <section class="intro" aria-label="Summary">
         <h1 class="name">Yuvraj Dhamija</h1>
         <a class="mail" href="mailto:ydhamija@ucla.edu">ydhamija@ucla.edu</a>
-        <ul class="facts">
-          <li><b>Ladoo</b><span>Founder. 10,000+ users, $2K+ MRR, $0 ad spend, 4M+ views</span></li>
-          <li><b>NASA</b><span>Robotics intern. Co-authored a UAV paper on locust swarms</span></li>
-          <li><b>Acrescope</b><span>Locust-risk ML app. Flagged 93% of real swarms</span></li>
-          <li><b>Cleerly</b><span>Quality engineering intern, medical AI</span></li>
-          <li><b>UCLA</b><span>B.S. Mechanical Engineering</span></li>
-          <li><b>Now</b><span>Building Ladoo, and DUM-E from Iron Man</span></li>
+        <h2 class="sec">Now</h2>
+        <ul class="now">
+          <li>Building <a class="in" href="https://ladoo.net/" target="_blank" rel="noopener">Ladoo</a>, the first app for learning Punjabi in both of its scripts. 10,000+ users, $2K+ MRR, $0 ad spend, 4M+ views on <a class="in" href="https://www.tiktok.com/@ladooapp" target="_blank" rel="noopener">TikTok</a>.</li>
+          <li>Learning robotics and RL by building DUM-E, the robot arm from Iron Man.</li>
         </ul>
-        <div class="links">
-          <a class="btn px navy" href="https://ladoo.net/" target="_blank" rel="noopener">ladoo.net</a>
-          <a class="btn px navy" href="https://www.tiktok.com/@ladooapp" target="_blank" rel="noopener">TikTok</a>
-          <a class="btn px navy" href="https://ntrs.nasa.gov/citations/20240011386" target="_blank" rel="noopener">NASA paper</a>
-        </div>
+        <h2 class="sec">Before</h2>
+        <ul class="facts">
+          <li><b>NASA</b><span>Robotics intern. Co-authored a <a class="in" href="https://ntrs.nasa.gov/citations/20240011386" target="_blank" rel="noopener">paper</a> on locust-hunting UAVs.</span></li>
+          <li><b>Acrescope</b><span>Locust-risk ML app on the <a class="in" href="https://apps.apple.com/us/app/fieldfriend/id6752820398" target="_blank" rel="noopener">App Store</a>. Flagged 93% of swarms.</span></li>
+          <li><b>Cleerly</b><span>Quality engineering intern, medical AI.</span></li>
+          <li><b>UCLA</b><span>B.S. Mechanical Engineering.</span></li>
+        </ul>
         <button class="btn px start" id="startBtn">Start tracking &gt;</button>
       </section>
 
@@ -57,6 +56,6 @@
 </div>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
