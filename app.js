@@ -59,15 +59,6 @@ const SIGHTINGS = [
     links: [],
   },
   {
-    title: 'LBC Laser MD', role: 'Growth Lead', dates: 'Jan 2023 to now', place: 'Long Beach, CA',
-    lat: 33.7701, lng: -118.1937, status: 'active', images: [],
-    bullets: [
-      'Built an AI retention CRM that moves low-paying Groupon customers up to higher-profit services.',
-      'Run the clinic\'s Instagram Reels and TikToks.',
-    ],
-    links: [],
-  },
-  {
     title: '4th Degree Black Belt', role: 'Instructor, Elevate Martial Arts', dates: 'Nov 2023 to Sep 2026', place: 'Orange County, CA',
     lat: 33.72, lng: -117.95, status: 'confirmed', images: [],
     bullets: ['Fourth-degree black belt in Taekwondo.', 'Taught children\'s classes.'],
