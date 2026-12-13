@@ -33,7 +33,7 @@ const SIGHTINGS = [
       'Tuned on 2025 and tested on held-out 2026 data: 86% of high-risk alerts matched real swarms and 93% of swarms were flagged.',
       '6,000+ sightings tracked.',
     ],
-    links: [['App Store', 'https://apps.apple.com/us/app/fieldfriend/id6752820398']],
+    links: [['GitHub', 'https://github.com/Hulkdanger/acrescope'], ['App Store', 'https://apps.apple.com/us/app/fieldfriend/id6752820398']],
   },
   {
     title: 'Cleerly', role: 'Quality Engineering Intern, Medical AI', dates: 'Jun to Aug 2025', place: 'Denver, CO', zoom: 7,
