@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yuvraj Dhamija</title>
-<meta name="description" content="Yuvraj Dhamija. Founder of Ladoo, NASA robotics intern, computer engineering at UCLA.">
+<meta name="description" content="Yuvraj Dhamija. Founder of Ladoo, NASA robotics intern, mechanical engineering at UCLA.">
 <meta name="theme-color" content="#0a1e5c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%230a1628' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23f89d51' d='M1 1h6v6H1z'/%3E%3Cpath fill='%230a1628' d='M2 2h4v4H2z'/%3E%3Cpath fill='%23f89d51' d='M3 3h2v2H3z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div class="console" id="console" data-screen="intro">
   <div class="frame px">
     <h1 class="plate px">Yuvraj <i class="gem" aria-hidden="true"></i> Tracker</h1>
     <button class="corner corner-l px" id="homeBtn" aria-label="Back to the start screen">YD</button>
-    <button class="corner corner-r px" id="helpBtn" aria-label="Help">?</button>
+    <button class="corner corner-r px" id="helpBtn" aria-label="Help" title="Help"><svg viewBox="0 0 17 15" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h1v1h-1zM13 0h1v1h-1zM3 1h1v1h-1zM13 1h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM5 3h1v1h-1zM7 3h3v1h-3zM11 3h1v1h-1zM0 4h1v1h-1zM6 4h5v1h-5zM16 4h1v1h-1zM1 5h2v1h-2zM6 5h5v1h-5zM14 5h2v1h-2zM3 6h11v1h-11zM6 7h5v1h-5zM3 8h11v1h-11zM1 9h2v1h-2zM5 9h7v1h-7zM14 9h2v1h-2zM0 10h1v1h-1zM5 10h7v1h-7zM16 10h1v1h-1zM5 11h7v1h-7zM4 12h1v1h-1zM6 12h5v1h-5zM12 12h1v1h-1zM3 13h1v1h-1zM7 13h3v1h-3zM13 13h1v1h-1zM3 14h1v1h-1zM13 14h1v1h-1z"/></svg></button>
     <nav class="tabs" aria-label="Tracker">
       <button class="tab px" id="logBtn">Log</button>
       <button class="tab px" id="mapBtn">Map</button>
@@ -31,11 +31,11 @@
         <p class="name">Yuvraj Dhamija</p>
         <a class="mail" href="mailto:ydhamija@ucla.edu">ydhamija@ucla.edu</a>
         <ul class="facts">
-          <li><b>Ladoo</b><span>Founder. 7,000+ users, $2K MRR, $0 ad spend, 4M+ organic views</span></li>
-          <li><b>NASA</b><span>Robotics intern. Co-authored a paper on UAVs that hunt desert locust swarms</span></li>
+          <li><b>Ladoo</b><span>Founder. 7,000+ users, $2K MRR, $0 ad spend, 4M+ views</span></li>
+          <li><b>NASA</b><span>Robotics intern. Co-authored a UAV paper on locust swarms</span></li>
           <li><b>Acrescope</b><span>Locust-risk ML app. Flagged 93% of real swarms</span></li>
           <li><b>Cleerly</b><span>Quality engineering intern, medical AI</span></li>
-          <li><b>UCLA</b><span>B.S. Computer Engineering</span></li>
+          <li><b>UCLA</b><span>B.S. Mechanical Engineering</span></li>
           <li><b>Now</b><span>Building Ladoo for Gujarati and Malayalam</span></li>
         </ul>
         <div class="links">
@@ -43,8 +43,7 @@
           <a class="btn px navy" href="https://www.tiktok.com/@ladooapp" target="_blank" rel="noopener">TikTok</a>
           <a class="btn px navy" href="https://ntrs.nasa.gov/citations/20240011386" target="_blank" rel="noopener">NASA paper</a>
         </div>
-        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <button class="btn px start" id="startBtn">Start tracking</button>
+        <button class="btn px start" id="startBtn">Start tracking &gt;</button>
       </section>
 
       <div class="hud">
@@ -56,9 +55,9 @@
     </main>
 
     <footer class="bar">
-      <div class="ticker px well"><span id="ticker" aria-hidden="true">Press start</span><span class="sr" id="live" aria-live="polite"></span></div>
+      <div class="ticker px well"><span id="ticker" aria-hidden="true">8 sightings on the map. Press start.</span><span class="sr" id="live" aria-live="polite"></span></div>
       <button class="btn px" id="prevBtn">&lt; Prev</button>
-      <button class="btn px" id="nextBtn">Start &gt;</button>
+      <button class="btn px" id="nextBtn">Next &gt;</button>
     </footer>
   </div>
 
@@ -69,6 +68,6 @@
   </div>
 </div>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

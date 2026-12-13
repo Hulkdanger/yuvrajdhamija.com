@@ -44,7 +44,7 @@ const SIGHTINGS = [
     links: [],
   },
   {
-    title: 'UCLA', role: 'B.S. Computer Engineering', dates: 'Now', place: 'Westwood, Los Angeles',
+    title: 'UCLA', role: 'B.S. Mechanical Engineering', dates: 'Now', place: 'Westwood, Los Angeles',
     lat: 34.0689, lng: -118.4452, status: 'active', images: [],
     bullets: [
       'Bruin Formula Racing, X1 Robotics and the Taekwondo Club.',
@@ -113,16 +113,14 @@ function initMap() {
 
 function start() {
   root.dataset.screen = 'tracker';
-  $('nextBtn').textContent = 'Next >';
   if (map) map.invalidateSize(); else initMap();
   if (i < 0) say(`${N} sightings located. Press next.`);
 }
 
 function home() {
   root.dataset.screen = 'intro';
-  $('nextBtn').textContent = 'Start >';
   panel.hidden = true;
-  say('Press start');
+  say(`${N} sightings on the map. Press start.`);
 }
 
 function overview() {
@@ -171,7 +169,7 @@ function openPanel(kind) {
 
 // ---------- controls ----------
 $('startBtn').onclick = start;
-$('nextBtn').onclick = () => tracking() ? go(i + 1) : start();
+$('nextBtn').onclick = () => go(i + 1);
 $('prevBtn').onclick = () => go(i < 0 ? N - 1 : i - 1);
 $('homeBtn').onclick = home;
 $('helpBtn').onclick = () => openPanel('help');
