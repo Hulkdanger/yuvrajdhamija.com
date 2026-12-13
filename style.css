@@ -58,9 +58,8 @@ a { color: inherit; }
 .mail:hover { text-decoration: underline; }
 .sec { margin: 34px auto 0; width: min(100%, 820px); text-align: left; font-size: 12px; font-weight: 400; color: var(--orange); }
 .pts { list-style: square; padding: 0 0 0 24px; margin: 12px auto 0; width: min(100%, 820px); text-align: left; display: grid; gap: 12px; }
-.pts li { font: 400 18px/1.5 var(--body); color: #bcc9d9; text-transform: none; text-wrap: pretty; }
+.pts li { font: 400 18px/1.5 var(--body); color: #fff; text-transform: none; text-wrap: pretty; }
 .pts li::marker { color: var(--orange); }
-.pts b { font-weight: 600; color: #fff; }
 .in { color: var(--cyan2); text-decoration: underline; text-underline-offset: 4px; }
 .in:hover { color: var(--orange); }
 .links { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
