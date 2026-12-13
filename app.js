@@ -1,5 +1,5 @@
 // Each sighting is one pin on the map and one card.
-// images: ['img/a.jpg', 'img/b.jpg'] shows photos, [] shows "image pending" tiles, null shows no image area.
+// images: ['img/a.jpg', 'img/b.jpg'] shows photos; [] or null shows no image area.
 // focus (optional) is the part of a single photo to keep when it is cropped, e.g. '50% 75%'.
 const SIGHTINGS = [
   {
@@ -48,7 +48,7 @@ const SIGHTINGS = [
     title: 'UCLA', role: 'B.S. Mechanical Engineering', dates: 'Now', place: 'Westwood, Los Angeles',
     lat: 34.0689, lng: -118.4452, status: 'active', images: [],
     bullets: [
-      'Bruin Formula Racing, X1 Robotics and the Taekwondo Club.',
+      'Bruin Formula Racing and the Taekwondo Club.',
       'Before UCLA: Fountain Valley High School, 4.0 unweighted GPA (4.50 weighted).',
     ],
     links: [],
@@ -122,9 +122,8 @@ function go(n) {
     <h2>${s.title}</h2>
     <p class="role">${s.role}</p>
     <p class="meta">${s.dates} &middot; ${s.place}</p>
-    ${!s.images ? '' : `<div class="shots${s.images.length === 1 ? ' one' : ''}">${s.images.length
-      ? s.images.map(src => `<img src="${src}" alt="${s.title}" style="object-position:${s.focus || 'center'}">`).join('')
-      : '<div>Image pending</div><div>Image pending</div>'}</div>`}
+    ${!s.images?.length ? '' : `<div class="shots${s.images.length === 1 ? ' one' : ''}">${
+      s.images.map(src => `<img src="${src}" alt="${s.title}" style="object-position:${s.focus || 'center'}">`).join('')}</div>`}
     <ul>${s.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
     <div class="links">${s.links.map(([label, url]) => `<a class="btn px orange" href="${url}" target="_blank" rel="noopener">${label}</a>`).join('')}</div>`;
   card.hidden = false; panel.hidden = true; card.scrollTop = 0;
