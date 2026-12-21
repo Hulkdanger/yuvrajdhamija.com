@@ -39,7 +39,7 @@ const SIGHTINGS = [
     title: 'Cleerly', role: 'Quality Engineering Intern, Medical AI', dates: 'Jun to Aug 2025', place: 'Denver, CO', zoom: 7,
     lat: 39.7392, lng: -104.9903, status: 'confirmed', images: null,
     bullets: [
-      'Led the compliance transition to QMSR, the new medical technology regulation, and updated company practice with the R&amp;D department.',
+      'Helped with the compliance transition to QMSR, the new medical technology regulation, and updated company practice with the R&amp;D department.',
       'Assessed supplier and third-party provider risk to make digital interactions with patients more secure.',
     ],
     links: [],
